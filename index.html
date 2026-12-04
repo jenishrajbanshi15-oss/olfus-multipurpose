@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Olfus Multipurpose Pvt. Ltd. — RO Purifiers, Bottles & Filters</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  :root{
+    --bg:#f4f8f9; --surface:#ffffff; --surface2:#eaf3f5; --ink:#0f2a30; --muted:#4b6a70;
+    --line:#d7e6e9; --brand:#087f8c; --brand-dark:#05606b; --price:#0a6b4f;
+    --chip:#e3f2f4; --shadow:0 10px 30px rgba(8,60,70,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1a1e; --surface:#13262c; --surface2:#18323a; --ink:#e8f4f6; --muted:#a8c4c9; --line:#27444c; --brand:#2db3c2; --brand-dark:#7fd6df; --chip:#1c3942; --price:#5fd3a5; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  img{max-width:100%;display:block}
+  a{color:var(--brand)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+  .brand .drop{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:18px}
+  .nav nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .nav nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.95rem}
+  .nav nav a:hover{background:var(--chip)}
+  .nav .cta{background:var(--brand);color:#fff !important}
+  .hero{padding:34px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+  .hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p.lead{font-size:1.08rem;color:var(--muted);margin:0 0 18px;max-width:34rem}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;font-size:1rem}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .stats{display:flex;gap:22px;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.35rem}
+  .stat span{color:var(--muted);font-size:.88rem}
+  .hero-photo{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);margin:0}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .hero-photo figcaption{padding:10px 14px;background:var(--surface);font-size:.9rem;color:var(--muted)}
+  section{padding:38px 0}
+  h2{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 20px;max-width:46rem}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem}
+  .tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search{margin-left:auto;flex:1 1 200px;max-width:300px}
+  .search input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem}
+  .count{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(8,60,70,.05)}
+  .card .ph{background:var(--surface2);aspect-ratio:1/1.1;overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .tag{align-self:flex-start;background:var(--chip);color:var(--brand-dark);font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .card h3{margin:2px 0 0;font-size:1.06rem;line-height:1.3}
+  .card .feat{color:var(--muted);font-size:.9rem;margin:0;flex:1}
+  .price{font-size:1.25rem;font-weight:800;color:var(--price)}
+  .price small{font-size:.8rem;color:var(--muted);font-weight:600}
+  .enquire{margin-top:6px;background:var(--brand);color:#fff;border:0;border-radius:9px;padding:10px;font-weight:700;cursor:pointer;font-size:.95rem}
+  .enquire:hover{background:var(--brand-dark)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .why{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .why .ic{font-size:26px;margin-bottom:8px}
+  .why h3{margin:0 0 6px;font-size:1.05rem}
+  .why p{margin:0;color:var(--muted);font-size:.94rem}
+  .stages{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .stage{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.92rem}
+  .stage span{color:var(--brand);margin-right:6px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .gallery figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+  .gallery img{width:100%;height:210px;object-fit:cover}
+  .gallery figcaption{padding:9px 12px;font-size:.88rem;color:var(--muted)}
+  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .panel h3{margin:0 0 10px}
+  label{display:block;font-weight:700;font-size:.92rem;margin:12px 0 5px}
+  input[type="text"],input[type="tel"],select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:1rem;font-family:inherit}
+  textarea{min-height:110px;resize:vertical}
+  .note{color:var(--muted);font-size:.9rem}
+  .ok{display:none;margin-top:10px;color:var(--price);font-weight:700}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+  @media (max-width:820px){
+    .hero-grid,.order-grid{grid-template-columns:1fr}
+    .search{margin-left:0;max-width:none}
+    .nav nav{margin-left:0}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="drop" aria-hidden="true">💧</span> Olfus Multipurpose Pvt. Ltd.</a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#why">Why Purify?</a>
+      <a href="#gallery">Our Shop</a>
+      <a class="cta" href="#order">Order / Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Pure, mineral-rich water for your family — <em>straight from your tap.</em></h1>
+        <p class="lead">RO purifiers, purifier bottles, pitchers and replacement filters — all in one shop, from <strong>Olfus Multipurpose Pvt. Ltd.</strong> Every machine below is one of our own — photographed in our shop, with its real shop price shown as text.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">Browse products</a>
+          <a class="btn btn-ghost" href="https://wa.me/9779827361085" target="_blank" rel="noopener">WhatsApp us: 98273 61085</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>17+</b><span>RO models in stock</span></div>
+          <div class="stat"><b>RO + UV + UF</b><span>Multi-stage purification</span></div>
+          <div class="stat"><b>Rs 26,250</b><span>Purifiers starting from</span></div>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/shop-hero.jpg" alt="Inside our shop — shelves of Bio+ bottles, pitchers, filters and RO purifiers" />
+        <figcaption>Our shop floor — Bio+ bottles and pitchers on the left, RO purifiers on the right.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>Shop products</h2>
+      <p class="sub">Prices are the prices marked in our shop. Tap <strong>Enquire</strong> on any product and it will be filled in for you in the order form below.</p>
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Filter products">
+          <button class="tab" data-filter="all" aria-pressed="true">All</button>
+          <button class="tab" data-filter="ro" aria-pressed="false">RO Purifiers</button>
+          <button class="tab" data-filter="bottle" aria-pressed="false">Bottles &amp; Pitchers</button>
+          <button class="tab" data-filter="filter" aria-pressed="false">Filters</button>
+        </div>
+        <div class="search"><input id="search" type="text" placeholder="Search products… e.g. copper, Cruze" aria-label="Search products" /></div>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">No products match that search. Try a different word, or browse “All”.</p>
+    </div>
+  </section>
+
+  <section id="why" style="background:var(--surface2)">
+    <div class="wrap">
+      <h2>Why purify your water?</h2>
+      <p class="sub">Tap and well water can carry dust, bacteria, dissolved salts and metals you can't see or taste. Our purifiers clean it in stages — and put the good minerals back.</p>
+      <div class="why-grid">
+        <div class="why"><div class="ic" aria-hidden="true">🛡️</div><h3>Removes germs &amp; impurities</h3><p>RO, UV and UF stages work together to remove bacteria, viruses, dust and dissolved impurities from your drinking water.</p></div>
+        <div class="why"><div class="ic" aria-hidden="true">⚖️</div><h3>Balanced TDS &amp; taste</h3><p>A TDS adjuster keeps the right level of dissolved solids, so water tastes natural — not flat, not salty.</p></div>
+        <div class="why"><div class="ic" aria-hidden="true">✨</div><h3>Copper, zinc &amp; alkaline</h3><p>Many of our models add copper and zinc and balance the pH — the “zinc copper alkaline” 3-layer protection you'll see on the boxes.</p></div>
+        <div class="why"><div class="ic" aria-hidden="true">🎒</div><h3>Pure water anywhere</h3><p>Bio+ mineralising bottles and filter pitchers purify as you pour — at home, at work, at school or on a trip. No electricity needed.</p></div>
+      </div>
+      <div class="stages" aria-label="Purification stages">
+        <div class="stage"><span>1</span>Sediment filter</div>
+        <div class="stage"><span>2</span>Carbon filter</div>
+        <div class="stage"><span>3</span>RO membrane</div>
+        <div class="stage"><span>4</span>UV disinfection</div>
+        <div class="stage"><span>5</span>UF polishing</div>
+        <div class="stage"><span>6</span>Mineral / alkaline stage</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Inside our shop</h2>
+      <p class="sub">Real photos from our shelves — what you see here is what you get in the shop.</p>
+      <div class="gallery">
+        <figure><img src="assets/bio-shelf.jpg" alt="Bio+ glass mineralising bottles and the water ionizer on our shelves" loading="lazy" /><figcaption>Bio+ glass bottles &amp; water ionizer</figcaption></figure>
+        <figure><img src="assets/bio-hand.jpg" alt="Bio+ black purifier bottle in hand, with replacement filters on the shelf" loading="lazy" /><figcaption>Bio+ bottle &amp; spare filters</figcaption></figure>
+        <figure><img src="assets/shop-2.jpg" alt="More of our shop shelves with purifiers and bottles" loading="lazy" /><figcaption>More from the shop floor</figcaption></figure>
+        <figure><img src="assets/shop-3.jpg" alt="Purifiers and accessories stocked in our shop" loading="lazy" /><figcaption>Stocked and ready</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" style="background:var(--surface2)">
+    <div class="wrap">
+      <h2>Order / enquire</h2>
+      <p class="sub">Tell us which product you want and how to reach you, then tap <strong>Open in WhatsApp</strong> — your message opens ready to send to our WhatsApp, <a href="https://wa.me/9779827361085" target="_blank" rel="noopener"><strong>+977 98273 61085</strong></a>. You can also copy the message and send it on Messenger or in the shop — we'll confirm price, stock and delivery.</p>
+      <div class="order-grid">
+        <form class="panel" id="orderForm">
+          <h3>Your enquiry</h3>
+          <label for="f-product">Product</label>
+          <select id="f-product"></select>
+          <label for="f-name">Your name</label>
+          <input id="f-name" type="text" placeholder="e.g. Ram Bahadur" autocomplete="name" />
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" type="tel" placeholder="e.g. 98XXXXXXXX" autocomplete="tel" />
+          <label for="f-msg">Anything else? (optional)</label>
+          <input id="f-msg" type="text" placeholder="e.g. Do you deliver to my area?" />
+          <p class="note">Installation help and filter-change service are available for purifiers bought from us — ask when you enquire.</p>
+        </form>
+        <div class="panel">
+          <h3>Your message — ready to send</h3>
+          <textarea id="preview" readonly aria-label="Order message preview"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-primary" id="copyBtn" type="button">Copy message</button>
+            <a class="btn btn-ghost" id="waBtn" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+          </div>
+          <p class="ok" id="copied">✓ Copied — now paste it into WhatsApp (send to 98273 61085) or Messenger and send it to the shop.</p>
+          <p class="note" style="margin-top:14px">Visiting in person? Bring this page on your phone — the product names and prices here match our shelf tags.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:var(--ink)">Olfus Multipurpose Pvt. Ltd.</strong> — RO purifiers, Bio+ purifier bottles, pitchers &amp; filters.<br />
+    WhatsApp / phone: <a href="https://wa.me/9779827361085" target="_blank" rel="noopener">+977 98273 61085</a><br />
+    Prices shown are our current shop prices and can change with new stock. Product photos are our own, taken in the shop.
+  </div>
+</footer>
+
+<script>
+var PRODUCTS = [
+  {name:"Apple Pride Premium — White", cat:"ro", catLabel:"RO Purifier", price:34990, img:"assets/apple-pride-white.webp", alt:"Apple Pride Premium white RO purifier with copper trim", feat:"RO + UV + UF + TDS control, with zinc + copper alkaline stage. Our premium pick for families."},
+  {name:"Apple Pride Premium — Black", cat:"ro", catLabel:"RO Purifier", price:29890, img:"assets/apple-pride-black.webp", alt:"Apple Pride Premium black and copper RO purifier", feat:"Same Premium purification in a black & copper finish. RO + UV + UF + TDS, zinc copper."},
+  {name:"Hot & Cold Water Purifier Dispenser", cat:"ro", catLabel:"RO Purifier", price:39990, img:"assets/hot-cold.webp", alt:"Hot and cold water purifier dispenser with two taps", feat:"Purified hot and cold water on tap — great for homes, offices and tea shops. Sterilisation & heating built in."},
+  {name:"AquaFresh Next Generation", cat:"ro", catLabel:"RO Purifier", price:34990, img:"assets/aquafresh.webp", alt:"AquaFresh transparent-top RO purifier with blue wave design", feat:"RO + UV + UF + TDS with ancient copper therapy. See-through top shows the filters working."},
+  {name:"Aqua Power — Black", cat:"ro", catLabel:"RO Purifier", price:36990, img:"assets/aqua-power.webp", alt:"Aqua Power black multi-stage RO purifier", feat:"Multi-stage RO purification with balanced pH and bacterial protection. Bold black design."},
+  {name:"Alexa Mizu", cat:"ro", catLabel:"RO Purifier", price:31450, img:"assets/alexa-mizu.webp", alt:"Alexa Mizu white and blue purifier with smart LED display", feat:"Smart LED display with zinc copper alkaline stage. Fresh blue-and-white look for modern kitchens."},
+  {name:"IQ Star X Series", cat:"ro", catLabel:"RO Purifier", price:26250, img:"assets/iq-star.webp", alt:"IQ Star X Series white and turquoise RO purifier", feat:"RO + UV + UF + TDS + Zn + Cu + ALK with copper infusion technology. Smart LED indicators."},
+  {name:"LX One Titanium", cat:"ro", catLabel:"RO Purifier", price:null, img:"assets/lx-one.webp", alt:"LX One Titanium cream and gold RO purifier with transparent top", feat:"Titanium-finish purifier with a clear top window so you can see the filters inside. Ask in store for price."},
+  {name:"AquaX Vista Pro", cat:"ro", catLabel:"RO Purifier", price:28500, img:"assets/vista-pro.webp", alt:"AquaX Vista Pro white purifier with pink digital LED display panel", feat:"Digital LED display, NSF-certified element, copper infusion and zinc alkaline ions. Saves up to 70% water."},
+  {name:"AiQua Organic Series", cat:"ro", catLabel:"RO Purifier", price:29890, img:"assets/aiqua-organic.webp", alt:"AiQua Organic Series white purifier with black smart LED panel", feat:"RO + UV + UF + ALK + Cu + Zn + TDS with smart LED indicator and 3-layer zinc copper alkaline protection."},
+  {name:"AquaX Plix — Black", cat:"ro", catLabel:"RO Purifier", price:26250, img:"assets/aquax-plix-black.webp", alt:"AquaX Plix black purifier with copper infusion badge", feat:"Copper infusion technology in glossy black. RO, UV, UF and alkaline stages at our lowest purifier price."},
+  {name:"AquaX Plix — White", cat:"ro", catLabel:"RO Purifier", price:26250, img:"assets/aquax-plix-white.webp", alt:"AquaX Plix white purifier with copper infusion badge", feat:"Copper infusion technology in clean white. RO, UV, UF and alkaline stages at our lowest purifier price."},
+  {name:"Cruze Glaze", cat:"ro", catLabel:"RO Purifier", price:31990, img:"assets/cruze-glaze.webp", alt:"Cruze Glaze white purifier with chrome diamond window", feat:"Next-gen technology with 100% alkaline filter and a clear window to see the Cruze filters inside."},
+  {name:"Cruze Gurkha", cat:"ro", catLabel:"RO Purifier", price:31990, img:"assets/cruze-gurkha.webp", alt:"Cruze Gurkha cream and copper purifier with transparent top", feat:"Open-top design shows the full Cruze filtration system. Cream & copper finish, proudly named Gurkha."},
+  {name:"Orix Aqua Care", cat:"ro", catLabel:"RO Purifier", price:35500, img:"assets/orix-care.webp", alt:"Orix Aqua Care black purifier, sealed with gold Orix tape", feat:"Brand-new sealed unit. NSF-certified alkaline filter, large storage tank, pH balanced & mineralised water."},
+  {name:"Camlin INOX", cat:"ro", catLabel:"RO Purifier", price:31450, img:"assets/camlin-inox.webp", alt:"Camlin INOX grey purifier with round smart LED display", feat:"Smart LED display with 3-layer zinc copper alkaline protection. ISI certified, sleek grey INOX body."},
+  {name:"AquaX Bliss — Next Gen", cat:"ro", catLabel:"RO Purifier", price:26250, img:"assets/bliss-next.webp", alt:"Bliss by AquaX cream purifier with digital smart LED display", feat:"Digital smart LED display, zinc copper alkaline, CE & FDA certified. Gentle cream-and-sage design."},
+  {name:"Camlin Ocean", cat:"ro", catLabel:"RO Purifier", price:31450, img:"assets/camlin-ocean.webp", alt:"Camlin Ocean grey and copper purifier, sealed with Camlin tape", feat:"Brand-new sealed unit. RO + UV + ALK with TDS adjuster and zinc copper alkaline stage."},
+  {name:"Steel Guard — Silver Shakti", cat:"ro", catLabel:"RO Purifier", price:null, img:"assets/steel-guard.webp", alt:"Steel Guard gold and black purifier with stainless steel tank", feat:"Silver Shakti alkaline RO + UV with a stainless steel storage tank — no plastic tank. Premium gold finish. Ask in store for price."},
+  {name:"Bio+ Glass Mineralising Bottle — Black", cat:"bottle", catLabel:"Purifier Bottle", price:3344, img:"assets/bio-glass-black.webp", alt:"Five Bio+ glass mineralising bottles with black grip", feat:"Glass bottle with a mineralising filter inside — purifies and adds minerals as you drink. Black grip. MRP price."},
+  {name:"Bio+ AAA+ Mineralising Bottle — Blue", cat:"bottle", catLabel:"Purifier Bottle", price:null, img:"assets/bio-bottle-blue.webp", alt:"Bio+ AAA+ mineralising bottle with light blue cap and grip, close up", feat:"The AAA+ mineralising bottle in light blue. Carry pure, mineralised water anywhere. Ask in store for today's price."},
+  {name:"Bio+ Steel Bottle — Black", cat:"bottle", catLabel:"Purifier Bottle", price:3024, img:"assets/bio-steel-black.webp", alt:"Bio+ black steel purifier bottle", feat:"Sturdy steel purifier bottle in black. MRP price."},
+  {name:"Bio+ Steel Bottle — White", cat:"bottle", catLabel:"Purifier Bottle", price:null, img:"assets/bio-steel-white.webp", alt:"Bio+ white steel purifier bottles with steel caps and carry rings", feat:"Sturdy steel purifier bottles in white, with steel caps and carry rings. Ask in store for price."},
+  {name:"Bio+ Steel Bottle — Light Blue", cat:"bottle", catLabel:"Purifier Bottle", price:null, img:"assets/bio-steel-blue.webp", alt:"Bio+ light blue steel purifier bottle", feat:"Sturdy steel purifier bottle in light blue. Ask in store for today's price."},
+  {name:"Bio+ Filter Pitcher — Blue", cat:"bottle", catLabel:"Pitcher", price:null, img:"assets/bio-pitcher.webp", alt:"Two bright blue Bio+ filter pitchers", feat:"Fill, filter and pour — clean water for the whole table with no plumbing and no electricity. Ask in store for price."},
+  {name:"Bio+ Replacement Filters & WIO Jar Filters", cat:"filter", catLabel:"Filters", price:null, img:"assets/bio-filters.webp", alt:"Rows of Bio+ filter boxes and WIO jar filter boxes", feat:"Keep your bottle, pitcher or purifier working like new. Bio+ filter cartridges and WIO jar filters in stock. Ask in store for prices."}
+];
+
+var grid = document.getElementById('grid');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var currentFilter = 'all';
+var currentSearch = '';
+
+function fmt(n){ return 'Rs ' + n.toLocaleString('en-IN'); }
+
+function render(){
+  var shown = 0;
+  grid.innerHTML = '';
+  PRODUCTS.forEach(function(p, i){
+    if (currentFilter !== 'all' && p.cat !== currentFilter) return;
+    var hay = (p.name + ' ' + p.feat + ' ' + p.catLabel).toLowerCase();
+    if (currentSearch && hay.indexOf(currentSearch) === -1) return;
+    shown++;
+    var card = document.createElement('article');
+    card.className = 'card';
+    var priceHtml = p.price ? '<div class="price">' + fmt(p.price) + '</div>' : '<div class="price">Ask in store <small>for price</small></div>';
+    card.innerHTML = '<div class="ph"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" /></div>' +
+      '<div class="body"><span class="tag">' + p.catLabel + '</span><h3>' + p.name + '</h3>' +
+      '<p class="feat">' + p.feat + '</p>' + priceHtml +
+      '<button class="enquire" type="button" data-idx="' + i + '">Enquire about this</button></div>';
+    grid.appendChild(card);
+  });
+  countEl.textContent = 'Showing ' + shown + ' of ' + PRODUCTS.length + ' products';
+  emptyEl.style.display = shown ? 'none' : 'block';
+  var btns = grid.querySelectorAll('.enquire');
+  for (var j = 0; j < btns.length; j++){
+    btns[j].addEventListener('click', function(){
+      var p = PRODUCTS[+this.getAttribute('data-idx')];
+      var sel = document.getElementById('f-product');
+      sel.value = p.name;
+      updatePreview();
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    });
+  }
+}
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    this.setAttribute('aria-pressed','true');
+    currentFilter = this.getAttribute('data-filter');
+    render();
+  });
+});
+document.getElementById('search').addEventListener('input', function(){
+  currentSearch = this.value.trim().toLowerCase();
+  render();
+});
+
+var sel = document.getElementById('f-product');
+PRODUCTS.forEach(function(p){
+  var o = document.createElement('option');
+  o.value = p.name;
+  o.textContent = p.name + (p.price ? ' — ' + fmt(p.price) : '');
+  sel.appendChild(o);
+});
+var other = document.createElement('option');
+other.value = 'Something else / general enquiry';
+other.textContent = 'Something else / general enquiry';
+sel.appendChild(other);
+
+function updatePreview(){
+  var pName = sel.value;
+  var prod = null;
+  PRODUCTS.forEach(function(p){ if (p.name === pName) prod = p; });
+  var name = document.getElementById('f-name').value.trim();
+  var phone = document.getElementById('f-phone').value.trim();
+  var extra = document.getElementById('f-msg').value.trim();
+  var lines = ['Hello Olfus Multipurpose Pvt. Ltd.! I am interested in this product from your shop page:', '', 'Product: ' + pName];
+  if (prod && prod.price) lines.push('Price shown: ' + fmt(prod.price));
+  if (name) lines.push('My name: ' + name);
+  if (phone) lines.push('My phone: ' + phone);
+  if (extra) lines.push('Note: ' + extra);
+  lines.push('', 'Please confirm stock and delivery. Thank you!');
+  var text = lines.join('\n');
+  document.getElementById('preview').value = text;
+  document.getElementById('waBtn').href = 'https://wa.me/9779827361085?text=' + encodeURIComponent(text);
+}
+['f-product','f-name','f-phone','f-msg'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', updatePreview);
+  document.getElementById(id).addEventListener('change', updatePreview);
+});
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var ta = document.getElementById('preview');
+  ta.select();
+  var done = function(){ document.getElementById('copied').style.display = 'block'; };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done, function(){ document.execCommand('copy'); done(); });
+  } else { document.execCommand('copy'); done(); }
+});
+
+render();
+updatePreview();
+</script>
+</body>
+</html>
